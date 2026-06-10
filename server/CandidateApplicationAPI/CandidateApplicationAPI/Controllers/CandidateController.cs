@@ -23,6 +23,19 @@ namespace CandidateApplicationAPI.Controllers
             return Ok(candidates);
         }
 
+        [HttpGet("{email}")]
+        public async Task<IActionResult> GetCandidateByEmail(string email)
+        {
+            var candidate = await _candidateSupervisor.GetByEmailAsync(email);
+
+            if (candidate == null)
+            {
+                return NotFound("Candidate not found");
+            }
+
+            return Ok(candidate);
+        }
+
         [HttpPost]
         public async Task<IActionResult> AddCandidate([FromBody]Candidate candidate)
         {
